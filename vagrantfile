@@ -1,0 +1,31 @@
+Vagrant.configure("2") do |config|
+
+  # 1. Configuração do Control-Node (Linux Rocky 9)
+  config.vm.define "control-node" do |control|
+    control.vm.box = "generic/rocky9"
+    control.vm.hostname = "control-node"
+    control.vm.network "private_network", ip: "192.168.32.10"
+
+    control.vm.provider "virtualbox" do |vb|
+      vb.memory = "2048"
+      vb.name = "control-node-lab"
+    end
+  end
+
+  # 2. Configuração do Windows Server 2019
+  config.vm.define "win-server" do |win|
+   win.vm.box = "gusztavvargadr/windows-2019"
+    win.vm.hostname = "win-server"
+    win.vm.network "private_network", ip: "192.168.32.184"
+
+    win.vm.provider "virtualbox" do |vb|
+      vb.memory = "4096"
+      vb.cpus = 2
+      vb.name = "win-server-lab"
+    end
+    
+    # Opcional: Habilitar interface gráfica para Windows
+    win.gui = true
+  end
+
+end
